@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bloom — To Do List</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-icon">🌸</span>
+          <span class="brand-name">Bloom</span>
+        </div>
+        <p class="brand-sub">your gentle planner</p>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">Views</p>
+        <ul class="sidebar-nav">
+          <li class="nav-item active" data-filter="all" onclick="setFilter('all', this)">
+            <span class="nav-icon">🌿</span> All Tasks
+            <span class="nav-count" id="count-all">0</span>
+          </li>
+          <li class="nav-item" data-filter="today" onclick="setFilter('today', this)">
+            <span class="nav-icon">☀️</span> Today
+            <span class="nav-count" id="count-today">0</span>
+          </li>
+          <li class="nav-item" data-filter="done" onclick="setFilter('done', this)">
+            <span class="nav-icon">✅</span> Completed
+            <span class="nav-count" id="count-done">0</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">Categories</p>
+        <ul class="sidebar-nav">
+          <li class="nav-item" data-filter="personal" onclick="setFilter('personal', this)">
+            <span class="nav-icon">🌷</span> Personal
+            <span class="nav-count" id="count-personal">0</span>
+          </li>
+          <li class="nav-item" data-filter="work" onclick="setFilter('work', this)">
+            <span class="nav-icon">💼</span> Work
+            <span class="nav-count" id="count-work">0</span>
+          </li>
+          <li class="nav-item" data-filter="study" onclick="setFilter('study', this)">
+            <span class="nav-icon">📚</span> Study
+            <span class="nav-count" id="count-study">0</span>
+          </li>
+          <li class="nav-item" data-filter="health" onclick="setFilter('health', this)">
+            <span class="nav-icon">🧘</span> Health
+            <span class="nav-count" id="count-health">0</span>
+          </li>
+          <li class="nav-item" data-filter="creative" onclick="setFilter('creative', this)">
+            <span class="nav-icon">🎨</span> Creative
+            <span class="nav-count" id="count-creative">0</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Progress -->
+      <div class="sidebar-footer">
+        <p class="sidebar-label">Today's Progress</p>
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-text" id="progress-text">0%</span>
+        </div>
+        <p class="motivation" id="motivation-text">You've got this! 🌸</p>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- Header -->
+      <div class="main-header">
+        <div class="header-left">
+          <h1 class="page-title" id="page-title">All Tasks</h1>
+          <p class="page-date" id="page-date"></p>
+        </div>
+        <div class="header-right">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" placeholder="Search tasks..." oninput="searchTasks(this.value)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Task -->
+      <div class="add-task-card">
+        <div class="add-task-row">
+          <input
+            type="text"
+            id="task-input"
+            class="task-input"
+            placeholder="Add a new task..."
+            onkeydown="if(event.key==='Enter') addTask()"
+          />
+          <button class="btn-add" onclick="addTask()">+ Add</button>
+        </div>
+        <div class="add-task-meta">
+          <select id="task-category" class="meta-select">
+            <option value="personal">🌷 Personal</option>
+            <option value="work">💼 Work</option>
+            <option value="study">📚 Study</option>
+            <option value="health">🧘 Health</option>
+            <option value="creative">🎨 Creative</option>
+          </select>
+          <label class="today-toggle">
+            <input type="checkbox" id="task-today" />
+            <span>📅 Due Today</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <div class="task-list" id="task-list">
+        <!-- filled by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" style="display:none">
+        <div class="empty-emoji">🌱</div>
+        <p class="empty-title">Nothing here yet</p>
+        <p class="empty-sub">Add a task above to get started!</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
